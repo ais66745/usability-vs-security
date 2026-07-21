@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>NorBank - Transactions</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <div class="dashboard-label">{{APP_LABEL}}</div>
+      <nav class="dashboard-nav">
+        <div class="brand-block">
+          <div class="brand-mark">NB</div>
+          <div>
+            <div class="brand-title">NorBank</div>
+            <div class="brand-caption">Personal Banking</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="/protected">Dashboard</a>
+          <a href="/transactions">Transactions</a>
+          <a href="/settings">Settings</a>
+          <a href="/logout">Sign out</a>
+        </div>
+      </nav>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h1>{{PAGE_TITLE}}</h1>
+          <a href="/protected">Back to dashboard</a>
+        </div>
+        <p class="page-intro">{{PAGE_INTRO}}</p>
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>12 Jul</td><td>Grocery Shop</td><td>Card</td><td>- £42.18</td></tr>
+            <tr><td>10 Jul</td><td>Cloud Subscription</td><td>Direct Debit</td><td>- £14.99</td></tr>
+            <tr><td>08 Jul</td><td>Salary</td><td>Credit</td><td>+ £2,500.00</td></tr>
+            <tr><td>06 Jul</td><td>Utilities</td><td>Standing Order</td><td>- £98.12</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="dashboard-footer">
+        NorBank plc | Authorised by the FCA | Your money is protected up to £85,000 by the FSCS
+      </footer>
+    </div>
+  </body>
+</html>

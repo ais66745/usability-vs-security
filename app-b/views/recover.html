@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Recover - App B</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h2>Forgotten your login?</h2>
+      <p class="page-intro">No problem — enter your username and we'll send a recovery link.</p>
+      <form method="POST" action="/recover">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" placeholder="Your username" required>
+
+        <button type="submit" class="btn">Send Recovery Link</button>
+      </form>
+
+      <div class="links">
+        <a href="/login">Back to login</a>
+      </div>
+    </div>
+  </body>
+</html>

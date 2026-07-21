@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Login - App B</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h2>Welcome back</h2>
+      <p class="page-intro">Enter your username and the credential you chose at registration.</p>
+      <form method="POST" action="/login">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" required>
+
+        <label for="password">Password <span class="hint-inline">(if you chose password)</span></label>
+        <input id="password" type="password" name="password">
+
+        <label for="passphrase">Passphrase <span class="hint-inline">(if you chose passphrase)</span></label>
+        <input id="passphrase" type="text" name="passphrase">
+
+        <label>Pictures <span class="hint-inline">(if you chose pictures)</span></label>
+        <div class="image-grid" id="imageGrid"></div>
+        <p class="sequence-display" id="seqDisplay"></p>
+        <input type="hidden" name="graphical" id="graphicalInput">
+        <button type="submit" class="btn">Log In</button>
+      </form>
+
+      <div class="links">
+        <a href="/recover">Forgotten your login?</a> · <a href="/register">Create account</a>
+      </div>
+    </div>
+
+    <script>
+      const images = [
+        { id: 'cat', e: '🐱' },
+        { id: 'dog', e: '🐶' },
+        { id: 'sun', e: '☀️' },
+        { id: 'moon', e: '🌙' },
+        { id: 'tree', e: '🌳' },
+        { id: 'car', e: '🚗' },
+        { id: 'house', e: '🏠' },
+        { id: 'book', e: '📚' },
+        { id: 'star', e: '⭐' },
+        { id: 'fish', e: '🐟' },
+        { id: 'apple', e: '🍎' },
+        { id: 'bike', e: '🚲' }
+      ];
+      let seq = [];
+      const grid = document.getElementById('imageGrid');
+
+      images.forEach((img) => {
+        const tile = document.createElement('div');
+        tile.className = 'image-tile';
+        tile.textContent = img.e;
+        tile.onclick = () => {
+          const index = seq.indexOf(img.id);
+          if (index > -1) {
+            seq.splice(index, 1);
+          } else {
+            seq.push(img.id);
+          }
+
+          tile.classList.toggle('active', seq.includes(img.id));
+          document.getElementById('graphicalInput').value = seq.join(',');
+          document.getElementById('seqDisplay').textContent = seq.length
+            ? 'Selected: ' + seq.map((id) => images.find((item) => item.id === id).e).join(' → ')
+            : '';
+        };
+        grid.appendChild(tile);
+      });
+    </script>
+  </body>
+</html>

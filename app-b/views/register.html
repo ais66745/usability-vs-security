@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Register - App B</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h2>Create Account</h2>
+      <form method="POST" action="/register" id="regForm">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" placeholder="Choose a username" required>
+
+        <label>Choose how you want to log in</label>
+        <div class="auth-options">
+          <label><input type="radio" name="authMethod" value="password" checked onchange="switchMethod(this.value)"> Password</label>
+          <label><input type="radio" name="authMethod" value="passphrase" onchange="switchMethod(this.value)"> Passphrase</label>
+          <label><input type="radio" name="authMethod" value="graphical" onchange="switchMethod(this.value)"> Pictures</label>
+        </div>
+
+        <div id="panel-password" class="method-panel active">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" placeholder="At least 8 characters">
+          <p class="hint">✅ Just needs to be 8 or more characters — no other rules.</p>
+        </div>
+
+        <div id="panel-passphrase" class="method-panel">
+          <label for="passphrase">Passphrase</label>
+          <input id="passphrase" type="text" name="passphrase" placeholder="e.g. sunny dog runs fast">
+          <p class="hint">✅ Four or more ordinary words. Easy to remember, hard to guess.</p>
+        </div>
+
+        <div id="panel-graphical" class="method-panel">
+          <label>Pick 4 images in a sequence you will remember</label>
+          <div class="image-grid" id="imageGrid"></div>
+          <p class="sequence-display" id="seqDisplay">No images selected yet.</p>
+          <input type="hidden" name="graphical" id="graphicalInput">
+          <button type="button" class="btn btn-secondary" onclick="clearGraphical()">Clear</button>
+        </div>
+
+        <button type="submit" class="btn">Create Account</button>
+      </form>
+
+      <div class="links">
+        Already have an account? <a href="/login">Log in</a>
+      </div>
+    </div>
+
+    <script>
+      const images = [
+        { id: 'cat', e: '🐱' },
+        { id: 'dog', e: '🐶' },
+        { id: 'sun', e: '☀️' },
+        { id: 'moon', e: '🌙' },
+        { id: 'tree', e: '🌳' },
+        { id: 'car', e: '🚗' },
+        { id: 'house', e: '🏠' },
+        { id: 'book', e: '📚' },
+        { id: 'star', e: '⭐' },
+        { id: 'fish', e: '🐟' },
+        { id: 'apple', e: '🍎' },
+        { id: 'bike', e: '🚲' }
+      ];
+      let seq = [];
+      const grid = document.getElementById('imageGrid');
+
+      images.forEach((img) => {
+        const tile = document.createElement('div');
+        tile.className = 'image-tile';
+        tile.textContent = img.e;
+        tile.dataset.id = img.id;
+        tile.onclick = () => {
+          const index = seq.indexOf(img.id);
+          if (index > -1) {
+            seq.splice(index, 1);
+          } else {
+            seq.push(img.id);
+          }
+
+          tile.classList.toggle('active', seq.includes(img.id));
+          document.getElementById('graphicalInput').value = seq.join(',');
+          document.getElementById('seqDisplay').textContent = seq.length
+            ? 'Selected: ' + seq.map((id) => images.find((item) => item.id === id).e).join(' → ')
+            : 'No images selected yet.';
+        };
+        grid.appendChild(tile);
+      });
+
+      function clearGraphical() {
+        seq = [];
+        document.getElementById('graphicalInput').value = '';
+        document.getElementById('seqDisplay').textContent = 'No images selected yet.';
+        grid.querySelectorAll('.image-tile').forEach((tile) => tile.classList.remove('active'));
+      }
+
+      function switchMethod(value) {
+        document.querySelectorAll('.method-panel').forEach((panel) => panel.classList.remove('active'));
+        document.getElementById('panel-' + value).classList.add('active');
+      }
+    </script>
+  </body>
+</html>

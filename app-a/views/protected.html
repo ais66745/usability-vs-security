@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>NorBank - Protected Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <div class="dashboard-label">{{APP_LABEL}}</div>
+      <nav class="dashboard-nav">
+        <div class="brand-block">
+          <div class="brand-mark">NB</div>
+          <div>
+            <div class="brand-title">NorBank</div>
+            <div class="brand-caption">Personal Banking</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="/protected">Dashboard</a>
+          <a href="/transactions">Transactions</a>
+          <a href="/settings">Settings</a>
+          <a href="/logout">Sign out</a>
+        </div>
+      </nav>
+
+      <section class="welcome-banner">
+        <div>
+          <h1>Welcome back, {{USERNAME}}</h1>
+          <p>Here is a snapshot of your accounts and recent activity.</p>
+        </div>
+        <div class="welcome-date">{{DATE}}</div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <p class="summary-label">Current Account</p>
+          <h2>£2,847.50</h2>
+          <p class="summary-meta">Available balance</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Savings Account</p>
+          <h2>£12,340.00</h2>
+          <p class="summary-meta">Available balance</p>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label">Credit Card</p>
+          <h2>£450.00</h2>
+          <p class="summary-meta">Outstanding balance</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Recent transactions</h3>
+          <a href="/transactions">View all</a>
+        </div>
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>12 Jul</td><td>Tesco</td><td>- £42.18</td><td>£2,805.32</td></tr>
+            <tr><td>10 Jul</td><td>Amazon</td><td>- £59.99</td><td>£2,745.33</td></tr>
+            <tr><td>08 Jul</td><td>Netflix</td><td>- £15.99</td><td>£2,729.34</td></tr>
+            <tr><td>07 Jul</td><td>Costa Coffee</td><td>- £5.20</td><td>£2,724.14</td></tr>
+            <tr><td>06 Jul</td><td>Salary payment</td><td>+ £2,500.00</td><td>£2,729.34</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Quick Actions</h3>
+        </div>
+        <div class="quick-actions">
+          <a class="btn dashboard-btn" href="/transfer">Transfer Money</a>
+          <form action="/pay-bill" method="get" class="inline-form">
+            <button type="submit" class="btn dashboard-btn secondary">Pay a Bill</button>
+          </form>
+          <form action="/statement" method="get" class="inline-form">
+            <button type="submit" class="btn dashboard-btn secondary">Download Statement</button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        NorBank plc | Authorised by the FCA | Your money is protected up to £85,000 by the FSCS
+      </footer>
+    </div>
+  </body>
+</html>

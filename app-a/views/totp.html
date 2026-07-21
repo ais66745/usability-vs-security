@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>2FA - App A</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h2>Two-Factor Authentication</h2>
+      <form method="POST" action="/verify-totp">
+        <label for="token">Authentication Code</label>
+        <input id="token" type="number" name="token" placeholder="000000" maxlength="6" autocomplete="one-time-code" required>
+
+        <button type="submit" class="btn">Verify</button>
+      </form>
+    </div>
+  </body>
+</html>
