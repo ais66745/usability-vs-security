@@ -2029,5 +2029,71 @@
     ],
     "authMethod": "password",
     "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784910149952",
+    "appName": "app-a",
+    "taskName": "login",
+    "taskStartTime": "2026-07-24T16:22:29.951Z",
+    "taskEndTime": "2026-07-24T16:22:29.952Z",
+    "errorCount": 1,
+    "navigationSteps": [
+      "login"
+    ],
+    "authMethod": "password",
+    "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784910167218",
+    "appName": "app-a",
+    "taskName": "login",
+    "taskStartTime": "2026-07-24T16:22:47.218Z",
+    "taskEndTime": "2026-07-24T16:22:47.218Z",
+    "errorCount": 1,
+    "navigationSteps": [
+      "login"
+    ],
+    "authMethod": "password",
+    "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784910186340",
+    "appName": "app-a",
+    "taskName": "registration",
+    "taskStartTime": "2026-07-24T16:23:06.340Z",
+    "taskEndTime": "2026-07-24T16:23:06.462Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "register",
+      "totp-setup"
+    ],
+    "authMethod": "password",
+    "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784910210010",
+    "appName": "app-a",
+    "taskName": "password-recovery",
+    "taskStartTime": "2026-07-24T16:23:30.010Z",
+    "taskEndTime": "2026-07-24T16:23:30.010Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "recover"
+    ],
+    "authMethod": "password",
+    "startedWith": "app-b-first"
+  },
+  {
+    "participantId": "P-1784910216224",
+    "appName": "app-a",
+    "taskName": "password-recovery",
+    "taskStartTime": "2026-07-24T16:23:36.224Z",
+    "taskEndTime": "2026-07-24T16:23:36.224Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "recover"
+    ],
+    "authMethod": "password",
+    "startedWith": "app-b-first"
   }
 ]

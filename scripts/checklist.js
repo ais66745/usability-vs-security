@@ -116,7 +116,7 @@ async function runAppATests() {
   await addCheck('App A - Recovery flow works', async () => {
     const username = `a-recover-${Date.now()}`;
     const { res, text } = await postForm('appA', '/recover', { username });
-    return res.status === 200 && text.includes('Recovery email sent.');
+    return res.status === 200 && text.includes('If an account exists, a reset link has been sent.');
   });
 
   await addCheck('App A - Protected page requires authentication', async () => {
@@ -185,15 +185,15 @@ async function runAppBTests() {
     return res.status === 200 && text.includes('did not match your account');
   });
 
-  await addCheck('App B - Forgot password link always visible', async () => {
+  await addCheck('App B - Recovery link always visible', async () => {
     const { res, text } = await request('appB', '/login');
-    return res.status === 200 && text.includes('Forgot password');
+    return res.status === 200 && text.includes('Forgotten your login details? Get help here');
   });
 
   await addCheck('App B - Recovery flow works', async () => {
     const username = `b-recover-${Date.now()}`;
     const { res, text } = await postForm('appB', '/recover', { username });
-    return res.status === 200 && text.includes('recovery instructions');
+    return res.status === 200 && text.includes('Check your email for a recovery link');
   });
 
   await addCheck('App B - Protected page requires authentication', async () => {

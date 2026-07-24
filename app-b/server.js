@@ -298,14 +298,15 @@ function renderRecoverPage(res, { error = '', success = '' } = {}) {
       </head>
       <body>
         <div class="container">
-          ${renderBrandMarkup('Recover access to your account securely.')}
-          <h2>Forgot password?</h2>
+          ${renderBrandMarkup("Let's get you back in.")}
+          <h2>Let's get you back in</h2>
           ${successMarkup}
           ${errorMarkup}
+          <p class="page-intro">Enter your username below and we'll send you a link to reset your login details.</p>
           <form method="POST" action="/recover">
             <label for="username">Username</label>
-            <input id="username" type="text" name="username" required>
-            <button type="submit" class="btn">Send recovery instructions</button>
+            <input id="username" type="text" name="username" placeholder="Your username" required>
+            <button type="submit" class="btn">Send recovery link</button>
           </form>
           <div class="links"><a href="/login">Back to sign in</a></div>
         </div>
@@ -494,7 +495,7 @@ app.post('/recover', (req, res) => {
   logger.log({ participantId, appName: 'app-b', taskName: 'password-recovery',
     taskStartTime: new Date().toISOString(), taskEndTime: new Date().toISOString(),
     errorCount: 0, navigationSteps: ['recover'], authMethod: 'n/a', startedWith });
-  renderRecoverPage(res, { success: 'If that username exists, recovery instructions have been sent.' });
+  renderRecoverPage(res, { success: 'Done! Check your email for a recovery link. It should arrive within a few minutes.' });
 });
 
 app.get('/protected', requireAuth, (req, res) => {

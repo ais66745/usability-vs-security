@@ -197,6 +197,14 @@ input:focus {
   text-decoration: underline;
 }
 
+.links.prominent {
+  margin-top: 1.25rem;
+}
+
+.links.prominent a {
+  font-size: 1rem;
+}
+
 .status-banner {
   margin-bottom: 0.9rem;
   padding: 0.8rem 0.9rem;

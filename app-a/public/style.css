@@ -197,6 +197,12 @@ input:focus {
   text-decoration: underline;
 }
 
+.links.subtle a {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
 .status-banner {
   margin-bottom: 0.9rem;
   padding: 0.8rem 0.9rem;

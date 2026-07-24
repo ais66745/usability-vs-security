@@ -1852,5 +1852,32 @@
     ],
     "authMethod": "graphical",
     "startedWith": "app-b-first"
+  },
+  {
+    "participantId": "P-1784910119709",
+    "appName": "app-b",
+    "taskName": "registration",
+    "taskStartTime": "2026-07-24T16:21:59.709Z",
+    "taskEndTime": "2026-07-24T16:21:59.798Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "register",
+      "login"
+    ],
+    "authMethod": "graphical",
+    "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784910131694",
+    "appName": "app-b",
+    "taskName": "password-recovery",
+    "taskStartTime": "2026-07-24T16:22:11.694Z",
+    "taskEndTime": "2026-07-24T16:22:11.694Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "recover"
+    ],
+    "authMethod": "password",
+    "startedWith": "app-b-first"
   }
 ]

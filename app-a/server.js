@@ -167,7 +167,7 @@ function renderRecoveryPage(res, { message = '' } = {}) {
             <label for="username">Username</label>
             <input id="username" type="text" name="username" required>
 
-            <button type="submit" class="btn">Send Recovery Email</button>
+            <button type="submit" class="btn">Submit</button>
           </form>
         </div>
       </body>
@@ -360,7 +360,7 @@ app.post('/recover', (req, res) => {
   logger.log({ participantId, appName: 'app-a', taskName: 'password-recovery',
     taskStartTime: new Date().toISOString(), taskEndTime: new Date().toISOString(),
     errorCount: 0, navigationSteps: ['recover'], authMethod: 'password', startedWith });
-  renderRecoveryPage(res, { message: 'Recovery email sent.' });
+  renderRecoveryPage(res, { message: 'If an account exists, a reset link has been sent.' });
 });
 
 app.get('/protected', requireAuth, (req, res) => {
