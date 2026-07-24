@@ -46,10 +46,19 @@
         { id: 'apple', e: '🍎' },
         { id: 'bike', e: '🚲' }
       ];
+      function shuffle(array) {
+        const shuffled = array.slice();
+        for (let i = shuffled.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+      }
+
       let seq = [];
       const grid = document.getElementById('imageGrid');
 
-      images.forEach((img) => {
+      shuffle(images).forEach((img) => {
         const tile = document.createElement('div');
         tile.className = 'image-tile';
         tile.textContent = img.e;

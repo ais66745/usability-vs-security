@@ -30,12 +30,12 @@
           <a href="/protected">Back to dashboard</a>
         </div>
         <p class="page-intro">{{PAGE_INTRO}}</p>
-        <form class="auth-form">
+        <form class="auth-form" method="POST" action="/transfer">
           <label for="recipient">Recipient</label>
           <input id="recipient" type="text" value="Savings Account" readonly>
           <label for="amount">Amount</label>
           <input id="amount" type="text" value="£150.00" readonly>
-          <button type="button" class="btn">Confirm transfer</button>
+          <button type="submit" class="btn">Confirm transfer</button>
         </form>
       </section>
 

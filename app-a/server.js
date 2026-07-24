@@ -20,15 +20,22 @@ function getStartedWith() {
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+const SESSION_TIMEOUT_MS = 5 * 60 * 1000;
+
 app.use(session({
   secret: 'app-a-secret-key',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 5 * 60 * 1000 }
+  cookie: { maxAge: SESSION_TIMEOUT_MS }
 }));
 
 function requireAuth(req, res, next) {
-  if (req.session && req.session.userId && req.session.totpVerified) return next();
+  if (req.session && req.session.userId && req.session.totpVerified) {
+    if (req.session.expiresAt && Date.now() > req.session.expiresAt) {
+      return req.session.destroy(() => res.redirect('/login'));
+    }
+    return next();
+  }
   res.redirect('/login');
 }
 
@@ -189,6 +196,36 @@ function renderDashboardView(res, username, viewFile, title, intro) {
   res.send(html);
 }
 
+function renderReauthPage(res, { error = '', next = '/protected', intro = 'This action requires you to confirm your identity again.' } = {}) {
+  const templatePath = path.join(__dirname, 'views', 'reauth.html');
+  const template = fs.readFileSync(templatePath, 'utf8');
+  const errorMarkup = error ? `<p class="status-message">${escapeHtml(error)}</p>` : '';
+  const html = template
+    .replace('{{INTRO}}', escapeHtml(intro))
+    .replace('{{ERROR}}', errorMarkup)
+    .replace('{{NEXT}}', escapeHtml(next));
+  res.send(html);
+}
+
+function renderConfirmationPage(res, { title, message }) {
+  const templatePath = path.join(__dirname, 'views', 'confirmation.html');
+  const template = fs.readFileSync(templatePath, 'utf8');
+  const html = template
+    .replace(/{{APP_LABEL}}/g, 'Application A — Security Oriented')
+    .replace(/{{PAGE_TITLE}}/g, escapeHtml(title))
+    .replace('{{MESSAGE}}', escapeHtml(message));
+  res.send(html);
+}
+
+const REAUTH_WINDOW_MS = 2 * 60 * 1000;
+
+function requireFreshReauth(req, res, next) {
+  const reauthAt = req.session.reauthAt || 0;
+  if (Date.now() - reauthAt < REAUTH_WINDOW_MS) return next();
+  req.session.pendingReauthNext = req.originalUrl;
+  res.redirect('/reauth');
+}
+
 function logProtectedNavigation(req, routeName, start = Date.now()) {
   logger.log({
     participantId: req.session.participantId || 'P-' + Date.now(),
@@ -305,6 +342,8 @@ app.post('/verify-totp', (req, res) => {
     return renderTOTPPage(res, { error: 'Invalid authentication code.' });
   }
   req.session.totpVerified = true;
+  req.session.reauthAt = Date.now();
+  req.session.expiresAt = Date.now() + SESSION_TIMEOUT_MS;
   logger.log({ participantId: req.session.participantId, appName: 'app-a', taskName: 'login',
     taskStartTime: new Date(req.session.loginStart).toISOString(),
     taskEndTime: new Date().toISOString(), errorCount: 0,
@@ -364,6 +403,48 @@ app.get('/transfer', requireAuth, (req, res) => {
 app.get('/pay-bill', requireAuth, (req, res) => {
   logProtectedNavigation(req, 'pay-bill', Date.now());
   renderDashboardView(res, req.session.username || req.session.userId, 'pay-bill.html', 'Pay a Bill', 'Schedule a bill payment with your preferred provider.');
+});
+
+app.get('/reauth', requireAuth, (req, res) => {
+  renderReauthPage(res, { next: req.session.pendingReauthNext || '/protected' });
+});
+
+app.post('/reauth', requireAuth, (req, res) => {
+  const start = Date.now();
+  const { token, next } = req.body;
+  const nextUrl = next && next.startsWith('/') ? next : '/protected';
+  const user = users[req.session.userId];
+  const verified = speakeasy.totp.verify({
+    secret: user.totpSecret, encoding: 'base32', token, window: 1
+  });
+  if (!verified) {
+    logger.log({ participantId: req.session.participantId, appName: 'app-a', taskName: 'protected-page',
+      taskStartTime: new Date(start).toISOString(), taskEndTime: new Date().toISOString(), errorCount: 1,
+      navigationSteps: ['reauth'], authMethod: 'password', startedWith: getStartedWith() });
+    return renderReauthPage(res, { error: 'Invalid authentication code.', next: nextUrl });
+  }
+  req.session.reauthAt = Date.now();
+  req.session.pendingReauthNext = null;
+  logger.log({ participantId: req.session.participantId, appName: 'app-a', taskName: 'protected-page',
+    taskStartTime: new Date(start).toISOString(), taskEndTime: new Date().toISOString(), errorCount: 0,
+    navigationSteps: ['reauth'], authMethod: 'password', startedWith: getStartedWith() });
+  res.redirect(nextUrl);
+});
+
+app.post('/transfer', requireAuth, requireFreshReauth, (req, res) => {
+  const start = Date.now();
+  logger.log({ participantId: req.session.participantId, appName: 'app-a', taskName: 'protected-page',
+    taskStartTime: new Date(start).toISOString(), taskEndTime: new Date().toISOString(), errorCount: 0,
+    navigationSteps: ['transfer', 'transfer-complete'], authMethod: 'password', startedWith: getStartedWith() });
+  renderConfirmationPage(res, { title: 'Transfer Money', message: 'Your transfer of £150.00 to Savings Account has been completed.' });
+});
+
+app.post('/pay-bill', requireAuth, requireFreshReauth, (req, res) => {
+  const start = Date.now();
+  logger.log({ participantId: req.session.participantId, appName: 'app-a', taskName: 'protected-page',
+    taskStartTime: new Date(start).toISOString(), taskEndTime: new Date().toISOString(), errorCount: 0,
+    navigationSteps: ['pay-bill', 'pay-bill-complete'], authMethod: 'password', startedWith: getStartedWith() });
+  renderConfirmationPage(res, { title: 'Pay a Bill', message: 'Your payment of £84.33 to Electricity Provider has been submitted.' });
 });
 
 app.get('/statement', requireAuth, (req, res) => {

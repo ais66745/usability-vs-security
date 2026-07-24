@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Confirm your identity - App A</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="brand">
+        <div class="brand-mark">SA</div>
+        <div>
+          <div class="brand-title">Secure Access Portal</div>
+          <div class="brand-caption">A study-ready sign-in experience</div>
+        </div>
+      </div>
+      <p class="page-intro">{{INTRO}}</p>
+      <h2>Confirm Your Identity</h2>
+      {{ERROR}}
+      <form method="POST" action="/reauth">
+        <label for="token">Authentication Code</label>
+        <input id="token" type="number" name="token" placeholder="000000" maxlength="6" autocomplete="one-time-code" required>
+        <input type="hidden" name="next" value="{{NEXT}}">
+        <button type="submit" class="btn">Verify</button>
+      </form>
+    </div>
+  </body>
+</html>

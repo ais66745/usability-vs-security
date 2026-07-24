@@ -244,10 +244,19 @@ function renderLoginPage(res, { error = '', success = '', username = '' } = {}) 
             { id: 'apple', e: '🍎' },
             { id: 'bike', e: '🚲' }
           ];
+          function shuffle(array) {
+            const shuffled = array.slice();
+            for (let i = shuffled.length - 1; i > 0; i -= 1) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+          }
+
           let seq = [];
           const grid = document.getElementById('imageGrid');
           if (grid) {
-            images.forEach((img) => {
+            shuffle(images).forEach((img) => {
               const tile = document.createElement('div');
               tile.className = 'image-tile';
               tile.textContent = img.e;
@@ -323,6 +332,16 @@ function renderDashboardView(res, username, viewFile, title, intro) {
     .replace(/{{APP_LABEL}}/g, 'Application B — Heuristic Compliant')
     .replace(/{{PAGE_TITLE}}/g, escapeHtml(title))
     .replace(/{{PAGE_INTRO}}/g, escapeHtml(intro));
+  res.send(html);
+}
+
+function renderConfirmationPage(res, { title, message }) {
+  const templatePath = path.join(__dirname, 'views', 'confirmation.html');
+  const template = fs.readFileSync(templatePath, 'utf8');
+  const html = template
+    .replace(/{{APP_LABEL}}/g, 'Application B — Heuristic Compliant')
+    .replace(/{{PAGE_TITLE}}/g, escapeHtml(title))
+    .replace('{{MESSAGE}}', escapeHtml(message));
   res.send(html);
 }
 
@@ -518,6 +537,22 @@ app.get('/transfer', requireAuth, (req, res) => {
 app.get('/pay-bill', requireAuth, (req, res) => {
   logProtectedNavigation(req, 'pay-bill', Date.now());
   renderDashboardView(res, req.session.username || req.session.userId, 'pay-bill.html', 'Pay a Bill', 'Schedule a bill payment with your preferred provider.');
+});
+
+app.post('/transfer', requireAuth, (req, res) => {
+  const start = Date.now();
+  logger.log({ participantId: req.session.participantId, appName: 'app-b', taskName: 'protected-page',
+    taskStartTime: new Date(start).toISOString(), taskEndTime: new Date().toISOString(), errorCount: 0,
+    navigationSteps: ['transfer', 'transfer-complete'], authMethod: req.session.authMethod || 'password', startedWith: getStartedWith() });
+  renderConfirmationPage(res, { title: 'Transfer Money', message: 'Your transfer of £150.00 to Savings Account has been completed.' });
+});
+
+app.post('/pay-bill', requireAuth, (req, res) => {
+  const start = Date.now();
+  logger.log({ participantId: req.session.participantId, appName: 'app-b', taskName: 'protected-page',
+    taskStartTime: new Date(start).toISOString(), taskEndTime: new Date().toISOString(), errorCount: 0,
+    navigationSteps: ['pay-bill', 'pay-bill-complete'], authMethod: req.session.authMethod || 'password', startedWith: getStartedWith() });
+  renderConfirmationPage(res, { title: 'Pay a Bill', message: 'Your payment of £84.33 to Electricity Provider has been submitted.' });
 });
 
 app.get('/statement', requireAuth, (req, res) => {

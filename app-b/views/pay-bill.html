@@ -30,12 +30,12 @@
           <a href="/protected">Back to dashboard</a>
         </div>
         <p class="page-intro">{{PAGE_INTRO}}</p>
-        <form class="auth-form">
+        <form class="auth-form" method="POST" action="/pay-bill">
           <label for="company">Company</label>
           <input id="company" type="text" value="Electricity Provider" readonly>
           <label for="due">Amount due</label>
           <input id="due" type="text" value="£84.33" readonly>
-          <button type="button" class="btn">Submit payment</button>
+          <button type="submit" class="btn">Submit payment</button>
         </form>
       </section>
 

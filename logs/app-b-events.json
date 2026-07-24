@@ -1811,5 +1811,46 @@
     ],
     "authMethod": "graphical",
     "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784906938252",
+    "appName": "app-b",
+    "taskName": "registration",
+    "taskStartTime": "2026-07-24T15:28:58.252Z",
+    "taskEndTime": "2026-07-24T15:28:58.344Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "register",
+      "login"
+    ],
+    "authMethod": "graphical",
+    "startedWith": "app-a-first"
+  },
+  {
+    "participantId": "P-1784906949602",
+    "appName": "app-b",
+    "taskName": "login",
+    "taskStartTime": "2026-07-24T15:29:09.602Z",
+    "taskEndTime": "2026-07-24T15:29:09.703Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "login",
+      "protected"
+    ],
+    "authMethod": "graphical",
+    "startedWith": "app-b-first"
+  },
+  {
+    "participantId": "P-1784906949602",
+    "appName": "app-b",
+    "taskName": "protected-page",
+    "taskStartTime": "2026-07-24T15:29:09.709Z",
+    "taskEndTime": "2026-07-24T15:29:09.709Z",
+    "errorCount": 0,
+    "navigationSteps": [
+      "protected"
+    ],
+    "authMethod": "graphical",
+    "startedWith": "app-b-first"
   }
 ]
